@@ -1,0 +1,1275 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage[textwidth=6in,textheight=8.7in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem*{ratetest}{Invariant-measure test}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\dv}{\operatorname{div}}
+\newcommand{\udim}{\overline{\dim}_{\mathrm B}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\cs}{\mathrm{cs}}
+\newcommand{\cu}{\mathrm{cu}}
+
+\begin{document}
+
+\title[Exceptional parameters for accessibility]{Exceptional parameters for accessibility under a pointwise rate condition}
+
+\author{Joshua Paik}
+\thanks{Joshua Paik: Independent researcher.}
+
+\author{Yitzchak Shmalo}
+\thanks{Yitzchak Shmalo: Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer
+Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Research done in partnership with
+Axia (BRAG Research Partnership).}
+
+\date{15 December 2026}
+
+\begin{abstract}
+Let $f$ be a smooth volume-preserving partially hyperbolic diffeomorphism with splitting $E^s\oplus E^c\oplus E^u$
+and a fastest unstable subbundle $E^f$. We work only in the following rate region. For some iterate $F$ of $f$ the splitting is absolutely dominated, and
+the product $\|F|_{E^s}\|\,\|(F|_{E^c})^{-1}\|\,\|DF\|^2$, taken at each point, is bounded by a constant less than
+one. Also $AC<B$, where $A\ge1$ and $C\ge1$ bound the inverse and the norm of $F$ on $E^c$ and $B$ bounds the expansion on
+$E^f$ from below. Center bunching is not assumed. For every $h>0$ we construct a volume-preserving family through
+$f$ with $P$ parameters in which the parameters that fail a transversal rank test form a set of upper box
+dimension at most $P-h$. At the other parameters the map is stably accessible and has the Kolmogorov property. We
+also prove an $L^2$ inequality for averages over local stable and unstable plaques. It concerns an auxiliary
+operator and gives no rate of decay of correlations. The question of Pugh and Shub outside the rate region is not
+settled.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+A partially hyperbolic diffeomorphism is accessible if any two points can be joined by a path made of finitely
+many arcs, each lying in a stable or an unstable leaf. We obtain accessibility and the Kolmogorov
+property for volume-preserving maps in a region of contraction and expansion rates that does not require center
+bunching.
+
+The idea is as follows. Fix a short stable plaque and project along it onto a transversal. Accessibility follows
+if the unstable planes at the points of the plaque, after projection, span the transversal. We call this the rank
+test. To make it hold, we perturb the map by shears supported in small balls centered at $J$ sample points of the
+plaque. Each sample has its own parameters, and changing the parameters of one sample moves the projected unstable
+plane at that sample by a known amount, up to small errors. So if the rank test fails at two parameters, with
+nearly the same covector annihilating the projected planes, the two parameters must be close in $J$ independent
+directions. Taking $J$ large makes the set of failing parameters small. We prove this for one family that serves
+every chart of a finite cover, and we measure the failing set by upper box dimension. At the remaining parameters
+a local divergence argument gives the Kolmogorov property.
+
+All results are restricted to the rate region \eqref{eq:rates} below. In the stable ergodicity programme of Pugh
+and Shub, described in \cite{BW}, no such restriction is made, and that general question is not settled here.
+
+\subsection{The rate region}\label{sec:rate}
+
+Let $f$ be a partially hyperbolic diffeomorphism of a closed connected manifold $M$, preserving a smooth
+probability volume $m$. We call such a map conservative. Write
+\[
+TM=E^s\oplus E^c\oplus E^u,\qquad E^u=E^w\oplus E^f .
+\]
+The first three bundles and $E^f$ are nonzero, $E^s$ contracts, $E^u$ expands, and the splittings are dominated in the
+displayed order, with $E^f$ the fastest block. We allow $E^w=0$. Let $s,c,u$ be the dimensions of the first three
+bundles, let $d=c+u$, and let $m(\cdot)$ denote the conorm of a linear map. Use a continuous metric in which these
+splittings are orthogonal. Put $F=f^k$ for a fixed positive integer $k$, and $F_i(x)=D_xF|_{E^i}$. We assume the
+absolute bounds
+\begin{gather*}
+\|F_s\|\le\sigma<1,\qquad \|F_c^{-1}\|\le A,\qquad \|F_c\|\le C,\qquad m(F_u)\ge b>C,\qquad m(F_f)\ge B,\\
+A,C\ge1,\qquad \sigma A<1 .
+\end{gather*}
+The two additional hypotheses are
+\begin{equation}\label{eq:rates}
+\sup_x\ \|F_s(x)\|\,\|F_c(x)^{-1}\|\,\|D_xF\|^2<1,\qquad AC<B .
+\end{equation}
+In the first condition the three derivatives are taken at the same point $x$. In Sections~\ref{sec:onestep}
+to~\ref{sec:completion} the corresponding condition is $\sigma AL^2<1$, where $L$ bounds the norm of $Df$ on $E^u$, with a separate
+supremum for each factor;
+the pointwise product suffices. When $E^f=E^u$, these bounds imply center bunching. When $E^f$ is a proper
+subbundle, the estimate $AC<B$ allows $b\le AC$. Section~\ref{sec:onestep} gives a six-dimensional example in
+which neither a change of metric nor passing to an iterate restores the usual center bunching for this splitting.
+
+\subsection{The rank test and the main result}
+
+Write $\pi$ for the local projection along stable plaques onto a smooth transversal $T$. A box passes the rank
+test on a disk in $T$ if at every point $x$ of the disk
+\begin{equation}\label{eq:rank}
+\spn\{D_y\pi\,E^u(y):\ \pi(y)=x,\ y\text{ interior to the box}\}=T_xT .
+\end{equation}
+A point $y$ that contributes to this span is called a witness. For a bounded set in $\R^P$ let $N(t)$ be the least
+number of balls of radius $t$ that cover it, and let $\udim$ denote the upper limit of $\log N(t)/\log(1/t)$ as
+$t\downarrow0$.
+
+\begin{theorem}\label{thm:main}
+If $f$ is smooth and satisfies the hypotheses of Section~\ref{sec:rate}, including \eqref{eq:rates}, then for
+every $h>0$ there exist a finite cover by stable boxes,
+an integer $P$, a closed cube $Q\subset\R^P$ about zero and a smooth conservative family $(f_\theta)_{\theta\in Q}$
+with $f_0=f$ such that
+\[
+\udim\{\theta\in Q:\ \text{a rank test in the cover fails}\}\le P-h .
+\]
+The interiors of the regions tested cover $M$ for all parameters. Outside this exceptional set $f_\theta$ is
+$C^1$-stably accessible and has the Kolmogorov property throughout a conservative $C^2$ neighborhood. Thus within
+the rate region these conclusions hold on a relatively $C^2$-open and $C^r$-dense subset for $r=2,3,\dots,\infty$.
+They also hold in the corresponding reversed-time region.
+\end{theorem}
+
+Increasing $h$ changes the family and may shrink its domain. The theorem makes no uniform claim about an arbitrary
+finite-dimensional family.
+
+\subsection{Comparison with earlier work}
+
+The class in Horita and Sambarino \cite[Definition~1.1]{HS} includes center bunching and geometric assumptions on
+center leaves. Avila and Viana \cite[Theorem~A]{AvV} prove that accessibility is stable when the center is
+two-dimensional. Their definition of stable accessibility quantifies over the $C^2$ maps in a $C^1$ neighborhood.
+So the theorem says that, in center dimension two, accessibility persists for all $C^2$ maps in a $C^1$
+neighborhood. The persistence
+asserted in Theorem~\ref{thm:main} is proved separately, by the local degree argument of Lemma~\ref{lem:access}.
+That argument uses only the continuity of the plaques of the perturbed maps, and it applies to $C^1$ perturbations
+as well.
+
+What is at issue here is to obtain rank by smooth volume-preserving perturbations, and to pass from rank to the
+Kolmogorov property even when the slow unstable block prevents center bunching. Related parameter methods, under
+a different set of hypotheses, occur in Leguil and Zhang \cite{LZ}. The conditions \eqref{eq:rates} still impose
+strong transverse regularity on one foliation.
+
+\subsection{A test in terms of invariant measures}
+
+The hypotheses of Theorem~\ref{thm:main} ask for some block length $k$. Whether one exists can be read from
+Lyapunov exponents. For an ergodic invariant probability $\mu$ let $\lambda_i^+(\mu)$ and $\lambda_i^-(\mu)$ be the
+largest and smallest exponents of $\mu$ on the bundle $E^i$. Define
+\[
+a=\max\bigl(0,\ \sup_\mu-\lambda_c^-(\mu)\bigr),\qquad z=\max\bigl(0,\ \sup_\mu\lambda_c^+(\mu)\bigr).
+\]
+
+\begin{ratetest}
+For the given dominated splitting, some block length $k$ satisfies all the hypotheses if and only if
+\begin{gather}
+\sup_\mu\lambda_s^++a<0,\qquad \inf_\mu\lambda_u^->z,\qquad \inf_\mu\lambda_f^->a+z,\label{eq:exp1}\\
+\sup_\mu\bigl(\lambda_s^+(\mu)-\lambda_c^-(\mu)+2\lambda_u^+(\mu)\bigr)<0 .\label{eq:exp2}
+\end{gather}
+The three exponents in \eqref{eq:exp2} are taken for the same measure.
+\end{ratetest}
+
+\begin{proof}
+Let $p_n$ be a continuous subadditive sequence of functions with $|p_n|\le Kn$. We claim that the limit of
+$\max_xp_n(x)/n$ equals the supremum, over ergodic measures, of their almost sure limiting rates. Take orbit
+segments on which the maxima are attained and a weak limit $\nu$ of their empirical measures. It is invariant.
+Splitting a segment into blocks of length $\ell$ and averaging over the $\ell$ offsets gives
+\[
+p_n(x)\le\ell^{-1}\sum_{j=0}^{n-1}p_\ell(f^jx)+O(K\ell),\qquad n\ge\ell .
+\]
+Hence the limiting maximum is at most $\int p_\ell\,d\nu/\ell$ for every $\ell$. Subadditive convergence and
+ergodic decomposition prove the upper bound, and the reverse bound holds pointwise.
+
+Apply the claim to the logarithms of the norms and of the inverse norms on the invariant subbundles. Apply it
+also to the sum of the three logarithms in the first inequality of \eqref{eq:rates}, the last counted twice:
+\[
+\log\|D_xf^n|_{E^s}\|+\log\|(D_xf^n|_{E^c})^{-1}\|+2\log\|D_xf^n\| .
+\]
+By domination the top exponent is $\lambda_u^+$. The maxima with zero in $a$ and $z$ account for the requirement
+$A,C\ge1$. Since the inequalities are strict, one large $k$ serves all of them. Conversely, iterating a block
+that satisfies the hypotheses bounds the asymptotic rates.
+\end{proof}
+
+\subsection{Organization}
+
+Sections~\ref{sec:proj} to~\ref{sec:kolm} prove Theorem~\ref{thm:main}. Section~\ref{sec:quant} bounds the
+measure of the parameters with a small rank margin (Proposition~\ref{prop:margin}) and proves the $L^2$ inequality
+for plaque averages (Theorem~\ref{thm:gap}).
+
+Sections~\ref{sec:onestep} to~\ref{sec:completion} treat the one-step case, $k=1$, under the stronger condition
+$\sigma AL^2<1$. There the perturbation argument is written out in more detail, one site at a time, and gives
+Theorem~\ref{thm:onestep}: a null exceptional set at each site, and density by successive perturbations.
+Sections~\ref{sec:proj} to~\ref{sec:kolm} use three things from that part: Lemma~\ref{lem:access}, which passes
+from rank to stable accessibility; the smoothing step of Section~\ref{sec:completion}; and the example of
+Section~\ref{sec:onestep}. Proposition~\ref{prop:block} extends Theorem~\ref{thm:onestep} to block bounds.
+Section~\ref{sec:open} lists open problems.
+
+\section{Projection and moving samples}\label{sec:proj}
+
+Two estimates lie behind the comparison of parameters. Lemma~\ref{lem:proj} bounds the derivatives of the stable
+projection, in space and in the parameter. Lemma~\ref{lem:move} moves a sample point along a parameter segment
+and compares the unstable planes at the two ends.
+
+The constants are uniform for small-scale perturbations, and the symbol $K$ may increase at each use. We allow
+slack in all strict bounds and work near $f$ in $C^3$. Smooth approximations of the metric and of reference planes
+cost arbitrarily little slack. For a parameter path write $g$ for the current map and $W=\dot g\circ g^{-1}$ for
+its velocity. First consider a localized direction, one that satisfies
+\begin{equation}\label{eq:W}
+\|W\|_\infty\le K\rho,\qquad \|DW\|_\infty\le K,\qquad \|D^2W\|_\infty\le K/\rho,\qquad 0<\rho\le1 .
+\end{equation}
+Use flat coordinate transversals in fixed smooth charts. Uniform transversality alone would give no uniform bound
+on the curvature of a varying section.
+
+\begin{lemma}\label{lem:proj}
+In a short box of size $O(\rho)$ the first two spatial derivatives of $\pi$ are uniformly bounded. If the straight
+stable segment from $y$ to its section, on which the stable coordinate of the chart moves along a line, avoids the
+closed supports of $W$ at each of the forward times $1,\dots,n$, then,
+for some $0<q<1$,
+\[
+|\dot\pi(y)|+\rho\,\|\partial_\theta D\pi(y)\|\le K\rho q^n .
+\]
+Here the parameter derivative holds $y$ fixed. The bound for $n=0$ needs no avoidance.
+\end{lemma}
+
+\begin{proof}
+\emph{Spatial bounds.} Let $G=g^k$. In section coordinates the stable plane obeys $S(x)=\cF(x,S(Gx))$, where
+$\cF(x,\cdot)$ is the inverse transport of planes from $Gx$ to $x$. At the invariant graph the vertical
+differential $U=\cF_P$, the derivative of $\cF$ in its plane argument, acts by
+$H\mapsto(DG_{\cu})^{-1}H\,DG_s$ in invariant coordinates. Since $m(DG_u)>\|DG_c\|$, \eqref{eq:rates} gives
+\[
+\sup_x\ \|U(x)\|\,\max(1,\|D_xG\|)^j<1,\qquad j=0,1,2,
+\]
+and the same holds on a small neighborhood of the graph after approximation. Iterating from a smooth section near
+the graph gives uniform convergence of the jets, in increasing order. At order $j$ the highest term is
+$U(x)(D^jS)(Gx)(D_xG)^{\otimes j}$, and the lower coefficients converge uniformly by the preceding orders.
+Comparison with the fixed point of the limiting affine contraction gives errors $e_{l+1}\le\beta_0e_l+o(1)$ with
+$\beta_0<1$. This proves the uniform spatial bounds. Using orders zero and one, it also proves that the section
+depends continuously in $C^1$ on the map in the $C^2$ topology. At a fixed scale, joint $C^2$ regularity follows
+in the same way over $(\theta,x)\mapsto(\theta,G_\theta x)$, when the parameter metric is weighted sufficiently
+heavily on a compact cube. No uniform second parameter derivative is inferred.
+
+\emph{The parameter derivative of the plane.} The derivative $\dot S$ satisfies
+\[
+\dot S=U\,(\dot S\circ G)+R,\qquad R=\dot{\cF}_{\mathrm{partial}}+U\,(DS\circ G)\,\dot G .
+\]
+The partial derivative holds the argument plane fixed. The chain rule through the fixed $k$ steps gives
+$\|R\|+\rho\|DR\|\le K$ and $\|DU\|\le K$. Both $R$ and $DR$ vanish when the next $k$ images avoid the supports.
+For small fixed $\eta>0$ the function $N=|\dot S|+\eta\rho|D\dot S|$ obeys
+\[
+N(x)\le\max\bigl\{\|U(x)\|+\eta\rho K,\ \|U(x)\|\,\|D_xG\|\bigr\}\,N(Gx)+K\,\one_{\{\text{hit in next $k$ images}\}} .
+\]
+The maximum is uniformly below one. The function $N$ is continuous on the compact manifold, so $\sup N<\infty$, and taking the supremum first bounds $N$ globally. Iteration then gives the
+geometric gain through $\lfloor n/k\rfloor$ blocks.
+
+\emph{The projection.} In coordinates $(w,z)$, follow $w(t)=(1-t)w_0$ with
+\[
+\dot z(t)=-S_0(w(t),z(t))\,w_0
+\]
+for the stable slope $S_0$; here the dot denotes the time derivative. The variational equations give the spatial bounds.
+The parameter forcing is $O(\rho q^n)$ and its mixed spatial derivative is $O(q^n)$, since $|w_0|=O(\rho)$.
+Gronwall's inequality gives the claim.
+\end{proof}
+
+In the next lemma and its proof, the letter $D$ without an argument denotes the length of a parameter segment, a
+positive number. Thus $D\,S_*v$ is $D$ times the vector $S_*v$, and $D^2$ is the square of the length.
+Derivatives are written with their argument, as in $DW$, $Dg$ and $D\pi$.
+
+\begin{lemma}\label{lem:move}
+Along a unit speed parameter segment of length $D\le\rho$ a sample $y$ over a fixed $x$ can be moved with
+$|\dot y|\le K\rho$ and $|\dot y_{-j}|\le K\rho A_1^{j/k}$, where $y_{-j}=g^{-j}y$, $A_1>A$ and $A_1C<B$. Assume
+that $y_{-1},\dots,y_{-n}$ avoid the supports throughout.
+If $DW(y)$ stays within $\epsilon$ of a fixed matrix $S_*$ in the chart, each initial bounded $v\in E^f(y)$ has a
+terminal vector $v'\in E^u(y')$ with
+\[
+v'=v+D\,S_*v+O\bigl(D(\rho+q^n+\epsilon)|v|\bigr)
+\]
+for a possibly enlarged $q<1$. The path is taken inside the box, with sufficient initial margin and small
+parameter diameter.
+\end{lemma}
+
+Here $S_*$ is a matrix in the fixed chart at the sample, which is the output chart of the last step of the map.
+The velocity $\dot y_{-j}$ is the variation of the point $y_{-j}$ along the path. It differs from the parameter
+derivative of Lemma~\ref{lem:proj}, which holds the initial point fixed.
+
+\begin{proof}
+\emph{The path.} For the stable component use the invariant projection $P_s$ along $E^{\cu}$ and prescribe
+\[
+P_s\dot y=\sum_{j\ge0}Dg^j(y_{-j})\,P_s(y_{-j})\,W(y_{-j}) .
+\]
+The series converges uniformly because $\|Dg_s^j\|\le K\sigma^{j/k}$. Determine the complementary component from
+$D\pi\,\dot y=-\partial_\theta\pi$. The resulting vector field is continuous and has size $O(\rho)$ by
+Lemma~\ref{lem:proj} with $n=0$. Peano's existence theorem suffices. The identity
+$\dot y_{-j}=Dg\,\dot y_{-j-1}+W(y_{-j})$ cancels the leading stable term at each step. Inverse transport on
+$E^{\cu}$ costs at most $KA^{j/k}$, and summation gives the asserted velocity bounds.
+
+\emph{The defects.} Use parallel frames along the curves $y_{-j}$, except at depth zero, where we use the fixed
+chart frame. Write $v_{-j}=Dg_0^{-j}v$ for the initial vectors, so that $|v_{-j}|\le KB^{-j/k}|v|$, and write a hat
+for the transfer of a vector by the frames to the terminal point. Let $g_1$ denote the terminal map. The defects
+\[
+r_j=\widehat v_{-j}-Dg_1(y'_{-j-1})\,\widehat v_{-j-1}
+\]
+satisfy $r_0=-D\,S_*v+O\bigl(D(\epsilon+\rho)|v|\bigr)$ and, for $j\ge1$,
+\[
+|r_j|\le K\,D\,B^{-j/k}|v|\,\bigl(\rho A_1^{(j+1)/k}+\one_{j>n}\bigr).
+\]
+Indeed, the moving frames and evaluation points cost a constant times the two velocities. The explicit variation
+of the map is $DW(y_{-j})\,Dg$, up to connection terms bounded by $K|W|$. At depth zero integrate the matrix
+equation $\dot M=S_*M+O(\rho+\epsilon)$ and use $D^2\le D\rho$.
+
+\emph{Summation.} Project onto the terminal $E^{\cs}$ along $E^u$ and telescope forward through depth $j_0$. The
+defect at depth $j\le j_0$ costs at most $KC^{j/k}|r_j|$, and the remainder is $O\bigl((C/B)^{j_0/k}|v|\bigr)$,
+which tends to zero as $j_0\to\infty$ since $C<B$. The sum converges because
+$A_1C<B$. Subtracting the terminal $E^{\cs}$ component of $v+D\,S_*v$ gives $v'$.
+\end{proof}
+
+\section{One family for all boxes}\label{sec:family}
+
+We now build the family of Theorem~\ref{thm:main} and prove its dimension estimate. The construction is local at
+each point $o$ of $M$, which we call a site once it has been selected for the finite cover. All sites are
+perturbed at once, although their supports may overlap.
+
+\subsection{A H\"older exponent for the unstable planes}
+
+The unstable planes have a common spatial H\"older exponent $\gamma>0$ near $f$ in $C^2$. Indeed, choose a fixed
+dominated block whose forward graph transform contracts a narrow cone of planes by $a_0<1$. Iterating a smooth
+section there gives uniform error $O(a_0^j)$ after $j$ steps. By the chain rule and the uniform $C^2$ bounds for
+this fixed block and its inverse, the Lipschitz constants are at most $KL_0^j$ for some $L_0>1$. At separation
+$t$, take $j=\lfloor\log(1/t)/\log(L_0/a_0)\rfloor$ and use $\gamma=\log(1/a_0)/\log(L_0/a_0)$. On $E^f$ only
+continuity is needed.
+
+\subsection{Samples and supports}
+
+Fix an integer $J>h+(2d-1)/\gamma$. At each $o\in M$ use a volume chart with axes $E^s,E^u,E^c$ at $o$ and first
+unstable coordinate in $E^f$. Write $T=\{w=0\}$ for the vertical transversal. Choose $J$ points on the stable
+plaque of $o$, the samples, with disjoint closed balls of radius $\kappa\rho$ about them, such that the stable
+segments from the samples to $o$ avoid all these balls at times $1,\dots,n$, and the samples themselves avoid them
+at times $-1,\dots,-n$. Here $\kappa$ is fixed before $n$, and $\rho$ may then be arbitrarily small.
+
+To verify that this is possible, first let $o$ be a periodic point of least period $p$, and set $R=Df_s^p(o)$.
+For $\sigma^{p/k}<\lambda<1$, the norm with squared length $\sum_{j\ge0}\lambda^{-2j}|R^jw|^2$ gives $R$ norm at
+most $\lambda$. Use these stable coordinates and compensate volume on a transverse axis. After shrinking, the
+local return contracts radii on the stable plaque by $\eta$ with $\lambda<\eta<1$. Choose $l>0$ with
+$\eta(1+l)<1$, and place the samples at horizontal coordinates $(1+il/(J+1))\rho e$ for a unit vector $e$ and
+$1\le i\le J$. Take $2\kappa<l/(J+1)$ and $\eta(1+l+\kappa)<1-\kappa$. Positive returns map the entire radial
+range into the inner gap. For each fixed negative return through time $-n$, the inverse image of the path to $o$
+has length $O_n(\rho)$, hence remains on the local plaque for small $\rho$. If its endpoint lay in a ball, this
+would contradict the forward estimate. All other times are excluded by continuity, since $f^jo\ne o$. At an
+aperiodic point only the last argument is needed. The finitely many strict avoidances persist for small changes
+of samples, maps and supports.
+
+\subsection{The shear parameters}
+
+Within each ball use $c$ independent divergence-free fields that vanish at its center and are linear on the inner
+half, with derivatives $e_{c,j}\otimes e_1^*$, $1\le j\le c$. They are obtained from a Hamiltonian in the first
+unstable and $j$th center coordinates: the centered first unstable coordinate squared, divided by two, times a
+smooth cutoff, with the sign that gives the stated derivative. All other components vanish. The time-one map of
+a linear combination of these fields has the bounds \eqref{eq:W} by scaling, with constants depending on $\kappa$
+and $J$. In the inner quarter the shears commute, and the velocity derivative for a parameter direction
+$v_i\in\R^c$ is exactly the shear whose first unstable column is the vector $v_i$ in the center coordinates.
+
+For the local estimates first fix the required small error $\epsilon_0>0$ with $\sqrt J\,\epsilon_0<1/6$. Choose
+$n$ large and then $\rho$ small, using Lemmas~\ref{lem:proj} and~\ref{lem:move}. Shrink the closed transversal
+disk about $o$ so that the designated samples with the same stable coordinates lie in the inner sixteenths of
+their balls, with all required margins. The saturated interiors of the tested disks give a cover of $M$. Choose a
+finite subcover; its centers are the sites. Compose all the local time-one maps in any fixed order, followed on
+the right by $f$. Write the combined parameters as $\theta\in\R^P$, giving each site its own $Jc$ coordinates, and
+restrict to a sufficiently small closed cube $Q$ about zero. All tests still cover by interiors, by continuity of
+the projections.
+
+\subsection{Overlapping supports}
+
+Fix a site. Decompose a unit parameter velocity as $(v,w)$, where $v$ consists of the $J$ local vectors $v_i$ and
+$w$ of all other coordinates. The local Eulerian velocity is pushed forward by the later factors in the
+composition. As the cube shrinks, those factors approach the identity in $C^3$. Thus the supports of the local
+velocity are only slightly displaced, \eqref{eq:W} holds with at most a fixed enlargement of the original
+constants, and its derivative on each inner eighth approximates the corresponding shear to any prescribed error.
+This uses the finite collection of radii, which is already fixed. The local avoidances persist. The remaining
+velocity and its first two derivatives are bounded by $K_*\|w\|$, with a finite constant $K_*$ depending on all
+sites, without any avoidance.
+
+For a segment between parameters $\theta$ and $\theta'$ let $\Delta=\theta'-\theta$ and $D=|\Delta|$. Write
+$\Delta_i\in\R^c$ for the vector of coefficients of $\Delta$ at sample $i$ of the fixed site, and
+$\Delta_{\mathrm{other}}$ for all coordinates of $\Delta$ at the other sites. Lift the samples over a fixed $x$ as
+in Lemma~\ref{lem:move}, shrinking the cube so that $D\le\rho$, $K_*D\le1$ and all paths remain in the inner eighths with a fixed
+margin. At
+the initial points $y_i$ choose fast vectors $a_i$, normalized to first unstable coordinate one and uniformly
+bounded, using continuity of the planes. Then there are terminal unstable vectors $a_i'$ at the terminal points
+$y_i'$ such that
+\begin{equation}\label{eq:compare}
+\bigl|D\pi_{\theta'}(y_i')a_i'-D\pi_\theta(y_i)a_i-(0,\Delta_i)\bigr|\le\epsilon_0|\Delta|+K_*\|\Delta_{\mathrm{other}}\| .
+\end{equation}
+Here $(0,\Delta_i)$ is the vertical vector supported on the center axes. Since $K_*D\le1$, the vectors $a_i'$
+are uniformly bounded.
+
+To see the two separate errors, note that the equation for $\dot S$ in Lemma~\ref{lem:proj} is linear in the
+velocity at the current map. Its two sources have the localized bound and the unrestricted bound $O(K_*\|w\|)$,
+respectively; the latter holds also for the mixed derivative after enlarging $K_*$. The prescription for the
+sample velocity is likewise linear. Hence its depth-$j$ bound becomes $(K\rho+K_*\|w\|)A_1^{j/k}$. In the defect
+estimate this adds at most $K_*D|a_i|B^{-j/k}A_1^{(j+1)/k}\|w\|$ at every depth, which is still summable after
+projection. Since $A_1>1$, the same bound covers the explicit variation by the remaining velocity at every depth
+$j\ge1$, where that velocity has no avoidance. At depth zero the local derivative approximates the desired shear
+and the remaining derivative costs $O(K_*\|w\|)$; here the transported vector stays bounded by $K|a_i|$ along the
+path, because the maps stay near $f$ in $C^3$, and $D\le\rho\le1$. The change in $D\pi$ along the path is
+$O\bigl(D(q^n+\rho)+K_*D\|w\|\bigr)$, by the forward avoidance in Lemma~\ref{lem:proj} and the spatial second
+derivative bound. The projection of the shear is as close to its vertical coordinate as desired, since $D\pi$ at
+the original center is the vertical projection. These estimates prove \eqref{eq:compare}. Smallness of $K_*$ is
+never needed.
+
+\subsection{Counting bad parameters}
+
+Suppose the rank test fails at some $x$. A unit covector $\xi$ annihilating all witnesses has center restriction
+of norm at least $1/2$, since it annihilates $D\pi(x)E^u(x)$ and the chart is small. Take a net of mesh $t$ in
+the product of the disk and the unit covector sphere, retaining the covectors with center restriction of norm at
+least $1/3$. Among its $O(t^{-(2d-1)})$ pairs there is one, $(x',\xi')$, that satisfies
+\[
+|\xi'D\pi_\theta(y)a|\le Kt^\gamma
+\]
+for all samples $y$ in the inner eighths over $x'$ and all unstable vectors $a$ at $y$ of norm at most a bound
+large enough for \eqref{eq:compare}. Indeed, fixed stable coordinates depend Lipschitz continuously on the
+transversal label. They transfer these samples to interior witnesses over $x$, with $O(t^\gamma)$ error in the
+planes and $O(t)$ error in the projections.
+
+Fix the net pair. Let $e\in\R^c$ be the unit vector dual to the normalized center restriction of $\xi'$, and let
+$H\subset\R^P$ be the $J$-plane of parameters supported on the site whose coefficient at each sample is a multiple
+of $e$. Write $\Pi_H$ and $\Pi_{H^\perp}$ for the orthogonal projections onto $H$ and its complement. Divide the
+bounded projection of $Q$ onto $H^\perp$ into cells of diameter $O(t^\gamma)$. Take two parameters that satisfy
+the inequalities of this pair and lie over the same cell, and apply $\xi'$ to \eqref{eq:compare} over $x'$; the
+inequalities hold at both endpoints. The component of $\Delta_i$ perpendicular to $e$ pairs to zero with $\xi'$,
+and the component along $e$ pairs to at least $1/3$ of its length. All coordinates at other sites lie in
+$H^\perp$, so $\|\Delta_{\mathrm{other}}\|\le\|\Pi_{H^\perp}\Delta\|$. For this reason the other sites may carry a
+very large constant $K_*$. Taking the Euclidean norm over the $J$ samples gives
+\[
+\tfrac13\|\Pi_H\Delta\|\le2\sqrt J\,Kt^\gamma+\sqrt J\,\epsilon_0|\Delta|+\sqrt J\,K_*\|\Pi_{H^\perp}\Delta\| .
+\]
+Since $\sqrt J\,\epsilon_0<1/6$ and $|\Delta|\le\|\Pi_H\Delta\|+\|\Pi_{H^\perp}\Delta\|$, the middle term is
+absorbed, and $\|\Pi_{H^\perp}\Delta\|=O(t^\gamma)$ within a cell. Hence $|\Delta|=O(t^\gamma)$.
+
+Consequently the exceptional set at this site is covered by $O\bigl(t^{-(2d-1)-\gamma(P-J)}\bigr)$ balls of radius
+$t^\gamma$. The finite union over the sites has upper box dimension at most
+\[
+P-J+(2d-1)/\gamma<P-h .
+\]
+This proves the dimension estimate of Theorem~\ref{thm:main}.
+
+\section{From rank to the Kolmogorov property}\label{sec:kolm}
+
+Let $\theta$ be a parameter at which every rank test in the cover holds, and write $g=f_\theta$. We show that
+$g$ is stably accessible, then that every set saturated by both foliations is trivial, and we finish the proof
+of Theorem~\ref{thm:main}.
+
+\subsection{Accessibility}
+
+A finite basis of projected vectors gives accessibility as follows. Follow a stable plaque to each witness, move
+a small signed distance in its unstable plaque, and project back. As in Lemma~\ref{lem:access}, in local unstable
+graphs each such operation has the expansion $x+tv(x)+o(|t|)$, uniformly, with $v$ continuous. The composition has
+the chosen basis as its derivative at zero. The local degree therefore covers a neighborhood, uniformly for
+nearby starting points and for $C^1$-nearby maps, by continuity of plaques. So all accessibility classes are open,
+and connectedness gives one class. The rank hypothesis itself persists in $C^2$ by compactness, finiteness of the
+witnesses and Lemma~\ref{lem:proj}.
+
+\subsection{Conditional densities on unstable plaques}
+
+For clarity we supply the measure argument. Let $u_0$ be an indicator that is essentially saturated by the stable
+foliation and, separately, by the unstable foliation. Then $u_0=v\circ\pi$ almost everywhere in each stable box.
+In unstable plaque coordinates $(a,t)$, where $a$ labels the plaque, we claim that the conditional measures of
+$m$ have positive continuous densities $\omega(a,t)$, up to a transverse normalization.
+
+The candidate ratio relative to plaque volume is
+\[
+\prod_{j\ge1}\frac{J^ug(g^{-j}y_0)}{J^ug(g^{-j}y)},\qquad J^ug=\bigl|\det Dg|_{E^u}\bigr|,
+\]
+with a continuous choice of $y_0$. It converges locally uniformly by contraction and H\"older continuity. Include
+the Jacobian of the plaque graph in $\omega$. Andersson and V\'asquez \cite[Proposition~2.1]{AnV} give this
+formula for every accumulation point of Ces\`aro images of normalized unstable disks. To pass to smooth volume,
+take a continuous compactly supported test function $\psi$ on a smaller box and a nonnegative interior bump
+$b_0(t)$ with positive integral. The continuous test function
+\[
+\psi(a,t)-b_0(t)\,\frac{\int\psi(a,s)\omega(a,s)\,ds}{\int b_0(s)\omega(a,s)\,ds}
+\]
+extends by zero and integrates to zero for each such limit. So the Ces\`aro averages of its integrals tend to
+zero from each disk, and then for every initial plaque density in $L^1$, by approximation by linear combinations
+of disk indicators. Disintegrate smooth volume on finitely many initial boxes, using absolute continuity of the
+strong unstable foliation, and apply dominated convergence. By invariance the integral against volume itself is
+zero. Arbitrary transverse cutoffs and a countable dense set of plaque tests identify the conditionals almost
+everywhere. Each conditional of the volume of the open smaller box is a probability measure on its open plaque, so
+its constant of proportionality to $\omega(a,t)\,dt$ is positive.
+
+\subsection{A divergence equation on the transversal}
+
+By essential unstable saturation, the fields $X=\omega^{-1}\partial_{t_j}$ satisfy $\int u_0\,X\psi\,dm=0$ for
+compactly supported $C^1$ test functions $\psi$. In stable coordinates $(w,x)$, with positive continuous volume
+density $J_0$, test against $\chi(w)\varphi(x)$ supported in that unstable box. In the sense of distributions,
+\[
+\dv(vV)=vb_1,\qquad V=\int\chi J_0\,D\pi X\,dw,\qquad b_1=\int J_0\,X(\chi)\,dw .
+\]
+Taking unit-integral bumps near the witnesses, and linear combinations, we obtain continuous fields $V$ that form
+a frame locally, with each $b_1$ bounded.
+
+\subsection{Local constancy}
+
+Suppose both values of the indicator occur on sets of positive measure in a small convex ball compactly contained
+in the frame domain. Slide balls of radii $r\downarrow0$ between density points of the two values to obtain mean
+$1/2$. Rescale the doubled balls to the ball $B_2$ of radius two, along a subsequence with convergent centers,
+and write $v_r$ for the rescaled functions. Freezing the frame at the limiting center and inverting it gives
+\[
+\nabla v_r=\dv E_r+e_r,\qquad \|E_r\|_\infty=o(1),\qquad \|e_r\|_\infty=O(r).
+\]
+A weak $L^2$ limit is constant, hence $1/2$. Multiply $v_r-1/2$ by a smooth cutoff equal to one on the unit ball
+$B_1$ and supported inside $B_2$, and extend by zero to a larger torus. The gradient of the product tends
+strongly to zero in the Sobolev space $H^{-1}$, by the equation and, for the term with the derivative of the
+cutoff, by compactness of $L^2\hookrightarrow H^{-1}$. The mean tends to zero, so Fourier series imply strong
+$L^2$ convergence to zero. This is impossible on $B_1$, where $|v_r-1/2|=1/2$. Overlapping boxes give global
+constancy.
+
+\subsection{End of the proof of Theorem~\ref{thm:main}}
+
+The Pinsker saturation result of Brin and Pesin, as invoked in \cite[\S5]{BW}, now gives a trivial Pinsker
+algebra, which is the Kolmogorov property. The dimension bound gives good parameters arbitrarily near zero.
+Conservative smoothing for finite $r\ge2$, as in Section~\ref{sec:completion}, and persistence on $C^2$
+neighborhoods finish the density and openness assertions. For reversed time apply the same argument to
+$f^{-1}$; accessibility and the Kolmogorov property are invariant under inversion. This proves
+Theorem~\ref{thm:main}.
+
+\section{A quantitative form of the rank argument}\label{sec:quant}
+
+The witness construction also bounds the probability of nearly failing the rank test. Separating the scale of the
+base point from the scale of the covector improves the dimension estimate when the unstable plane is only
+H\"older continuous. We also prove a norm inequality for plaque averages at every map that passes the test.
+
+\subsection{The size of a small rank margin}
+
+Use the fixed family and boxes of Section~\ref{sec:family}. In each box write $y_\theta(w,x)$ for the point of
+stable coordinate $w$ over the transversal point $x$, so that $\pi_\theta(y_\theta(w,x))=x$. Restrict $w$ to a
+fixed compact set $\Omega$ in the interior that contains the section, the stable coordinates of the designated
+samples, and those of their lifts in \eqref{eq:compare}. Choose the local tested disks with strict interior
+margins before selecting the finite subcover. Once its $S$ sites have been selected and $P=SJc$ fixed, take a
+sufficiently small closed cube $Q$ about zero in $\R^P$. By finiteness and continuity, the same compact sets
+$\Omega$ then work throughout $Q$ and the tested interiors still cover $M$. On a
+closed tested disk $\Sigma$ define the rank margin
+\[
+R(\theta)=\min_{x\in\Sigma,\ |\xi|=1}\ \max_{w\in\Omega}\ \bigl\|\xi\,D_y\pi_\theta|_{E^u_\theta(y)}\bigr\|,
+\qquad y=y_\theta(w,x).
+\]
+Here $\xi$ lies in the dual of the fixed Euclidean transversal. Let $R_*$ be the minimum of these margins over the
+finite cover. It is continuous, because the parameter sets are compact and the planes and projections depend
+continuously on the parameter. If $R_*(\theta)>0$ then the full rank test holds at $\theta$, although only a
+restricted set of witnesses is used.
+
+\begin{proposition}\label{prop:margin}
+Suppose the construction uses $J$ samples per site, with spatial H\"older exponent $0<\gamma\le1$ for the unstable
+planes. Put $\beta=J-d/\gamma-(d-1)$. If $\beta>0$ then, for small $t>0$,
+\[
+N_t\{\theta\in Q:\ R_*(\theta)\le t\}\le Ct^{-P+\beta},\qquad
+\bigl|\{\theta\in Q:\ R_*(\theta)\le t\}\bigr|\le Ct^\beta,
+\]
+where $N_t$ is the number of balls of radius $t$ needed for a cover and bars denote Lebesgue measure. In
+particular $\int_QR_*^{-p}\,d\theta<\infty$ for $0<p<\beta$. The constants may depend on the constructed family.
+\end{proposition}
+
+\begin{proof}
+Fix a site. The quantity maximized over $w$ is, uniformly in $w$, H\"older of exponent $\gamma$ in $x$ and
+Lipschitz in $\xi$. This uses the spatial bounds of Lemma~\ref{lem:proj} and the uniform Lipschitz dependence of
+$y_\theta(w,x)$ on $x$. A minimizing pair $(x,\xi)$ for a margin at most $t$ can therefore be replaced, at cost
+$O(t)$, by a pair in nets of meshes $t^{1/\gamma}$ and $t$, respectively. There are at most
+$Ct^{-d/\gamma-(d-1)}$ such pairs. At the section the unstable plane is close to the unstable coordinate axes. So
+the center restriction of the minimizing unit covector has norm at least $1/2$ for small $t$, and the net covector
+has center restriction of norm at least $1/3$.
+
+For each fixed net pair take the $J$-plane $H$ of shear parameters that are parallel, at each sample, to the dual
+of that restriction. Divide the projection of $Q$ onto $H^\perp$ into $O(t^{-(P-J)})$ cells of diameter $O(t)$.
+If two parameters over one cell satisfy the net test with bound $Ct$, lift the initial samples along the segment
+between them at the fixed net point. Both endpoints of each lift are among the witnesses used in the maximum. The
+vectors in \eqref{eq:compare} have bounded length. Applying the net covector at both ends and taking the Euclidean
+norm over the $J$ samples, as in Section~\ref{sec:family}, gives for the parameter difference $\Delta$
+\[
+\tfrac13\|\Pi_H\Delta\|\le C_1t+\sqrt J\,\epsilon_0|\Delta|+C_2\|\Pi_{H^\perp}\Delta\| .
+\]
+The last term is $O(t)$, and $\sqrt J\,\epsilon_0<1/6$. Therefore the set of such parameters over this cell, for
+this pair, has diameter $O(t)$. Multiplying the counts and summing over the finite cover proves the first
+estimate. The second follows by comparison of volumes. Summing over dyadic levels of $R_*$ proves the integral
+assertion.
+\end{proof}
+
+\subsection{A spectral gap for local plaque averages}
+
+Let $m$ be a smooth probability volume on a closed connected manifold. Use stable boxes in which $(w,x)$ are $C^1$
+coordinates with stable projection $x$. In smaller unstable boxes suppose that the plaque conditionals, in graph
+coordinates $(a,t)$, have the form $\omega(a,t)\,dt$ up to transverse normalization, with $\omega$ positive and
+continuous and the plaque coordinate tangent vectors continuous. These are the local hypotheses established in
+Section~\ref{sec:kolm}. For a box $B$ in either foliation define $P_B$ by replacing a function inside $B$ by its
+conditional mean on its local plaque and leaving it unchanged outside $B$. Thus $P_B$ acts as the identity off
+$B$, and it is an orthogonal projection on $L^2(m)$.
+
+\begin{theorem}\label{thm:gap}
+Suppose the interiors of the tested stable regions cover $M$ and the projected unstable planes span the
+transversal at each tested point. There is a finite collection $\cB$ of stable and unstable boxes and a constant
+$C<\infty$ such that
+\begin{equation*}\tag{D}\label{eq:D}
+\Bigl\|u-\int_Mu\,dm\Bigr\|_2^2\le C\sum_{B\in\cB}\|u-P_Bu\|_2^2\qquad(u\in L^2(m)).
+\end{equation*}
+Consequently the average of these projections converges under iteration to the projection onto constants, at a
+geometric rate in operator norm. This concerns the auxiliary averaging operator. It gives no decay rate for
+correlations of the diffeomorphism.
+\end{theorem}
+
+\begin{proof}
+The proof has four steps: a divergence equation on the transversal for the stable means, the identification of
+the common fixed space, a compactness argument for \eqref{eq:D}, and the bound for the averaging operator.
+
+\emph{The boxes and the divergence equation.} Choose a stable box with volume density $J_0(w,x)>0$ continuous in
+its coordinates. At a transversal point choose finitely many witnesses, and around each choose an unstable box.
+For any of the continuous fields $X=\omega^{-1}\partial_{t_j}$ there, integration along plaques gives
+$\int(P_Bu)\,X\psi\,dm=0$ for compactly supported $C^1$ test functions $\psi$ in that unstable box $B$. Use a
+smooth bump $\chi(w)$ near the witness, with $\chi(w)\varphi(x)$ supported in this box for test functions
+$\varphi$ on a small common disk $D'$ about the transversal point. Put
+\[
+V(x)=\int\chi J_0\,D\pi X\,dw,\qquad b(x)=\int J_0\,X(\chi)\,dw .
+\]
+Taking the bumps narrow with integral one and choosing the tangent directions, one gets $d$ continuous fields
+$V_i$ that form a frame on $D'$, with continuous coefficients $b_i$. Shrink the disk so that the frame is
+uniformly invertible. Choose finitely many of these arrangements, with smaller disk interiors whose stable
+saturations cover $M$. Include all their stable boxes $S$ and the chosen unstable boxes $B_i$ in $\cB$.
+
+For $v(x)=(P_Su)(w,x)$, testing the difference between $P_Su$ and $P_{B_i}u$ against $X(\chi\varphi)$ gives
+\begin{equation*}\tag{E}\label{eq:E}
+\dv(vV_i)=b_iv+r_i,\qquad \|r_i\|_{H^{-1}(D')}\le C_i\bigl(\|u-P_Su\|_2+\|u-P_{B_i}u\|_2\bigr).
+\end{equation*}
+Indeed $\|X(\chi\varphi)\|_2\le C_i\|\varphi\|_{H^1(D')}$, by boundedness on the compact support. No derivative of
+$X$ across plaques occurs.
+
+\emph{The common fixed space.} We recall why the functions fixed by every $P_B$ with $B$ in the selected finite
+family $\cB$ are the constants. It suffices to consider indicators, since all level sets of a real common fixed
+function are constant on the same plaques modulo null sets. For a common fixed function the errors in
+\eqref{eq:E} vanish. Suppose both values of $v$ have positive measure in an interior ball, and take density
+points of the two values there. For each sufficiently small radius $\rho$, the mean on the ball of radius $\rho$
+centered along the connecting segment passes through $1/2$. On the concentric doubled balls, rescale to radius
+two and take a subsequence with centers tending to $x_*$. After rescaling, the coefficients $V_i$ converge
+uniformly to $V_i(x_*)$ and the coefficients $b_i$ acquire a factor $\rho$. Thus the rescaled indicators $v_\rho$
+have gradients tending to zero in $H^{-1}$ on the ball of radius two, by inverting the frozen frame. Every weak
+$L^2$ limit is the constant $1/2$, by the mean on the unit ball. Multiply $v_\rho-1/2$ by a smooth cutoff
+supported in the doubled ball and equal to one on the unit ball. On a larger flat torus the gradient of this
+product tends to zero in $H^{-1}$, since the term from the derivative of the cutoff tends weakly to zero in $L^2$
+and hence strongly in $H^{-1}$. The product has mean tending to zero. The Fourier inequality
+\begin{equation*}\tag{F}\label{eq:F}
+\|z\|_2\le C_0\Bigl(\|\nabla z\|_{H^{-1}}+\Bigl|\int z\Bigr|\Bigr)
+\end{equation*}
+on this torus contradicts the value $1/2$ of the absolute value of the product on the unit ball. This proves
+local constancy. Overlap and connectedness give a single constant.
+
+\emph{Proof of \eqref{eq:D}.} If \eqref{eq:D} fails, take mean-zero functions $u_n$ of norm one for which each
+error $\|u_n-P_Bu_n\|_2$ tends to zero. A weak limit along a subsequence belongs to the common fixed space, so it
+is zero. Hence the stable means $v_n$ converge weakly to zero in local $L^2(dx)$, by positivity and continuity
+of the stable coordinate density on smaller boxes. On a neighborhood of a point $x_0$ let $A_0$ be the matrix
+with rows $V_i(x_0)^{\mathrm t}$ and let $A(x)$ have rows $V_i(x)^{\mathrm t}$. Take a smooth compactly supported
+cutoff $\eta$ in this neighborhood and extend $z_n=\eta v_n$ by zero to a fixed larger flat torus. Equation
+\eqref{eq:E} yields
+\[
+A_0\nabla z_n=\dv\bigl((A_0-A)z_n\bigr)+\bigl(\eta b_iv_n+v_nV_i\cdot\nabla\eta+\eta r_{i,n}\bigr)_{i=1}^d,
+\]
+with the divergence taken row by row. The last vector tends to zero in $H^{-1}$, by compactness of
+$L^2\hookrightarrow H^{-1}$ and the error bound. The mean tends to zero. Applying \eqref{eq:F} gives
+\[
+\|z_n\|_2\le C_0\|A_0^{-1}\|\,\sup_{\supp\eta}\|A-A_0\|_{\mathrm F}\,\|z_n\|_2+o(1),
+\]
+where the matrix norm in the supremum is the Frobenius norm. Choose the support small enough for the coefficient
+to be below $1/2$, with $\eta=1$ near $x_0$. Finitely many such neighborhoods give strong convergence to zero on
+the smaller disks. Choose relatively compact stable subboxes covering the manifold, keeping the original boxes
+for the projections. The coordinate densities on the subboxes are bounded. Pulling back to the stable boxes and
+using $\|u_n-P_Su_n\|_2\to0$ contradicts the normalization.
+
+\emph{The averaging operator.} Finally, $P=|\cB|^{-1}\sum_{B\in\cB}P_B$ is self-adjoint and nonnegative, and
+$\langle(I-P)u,u\rangle$ is the mean of the squared projection errors. Let $L^2_0$ be the space of mean-zero
+functions in $L^2(m)$. By \eqref{eq:D},
+\[
+\bigl\|P|_{L^2_0}\bigr\|\le1-\frac{1}{C|\cB|} .
+\]
+This proves the assertion.
+\end{proof}
+
+The rate assumptions \eqref{eq:rates} supply the regularity and perturbation estimates for the stated class.
+Neither Proposition~\ref{prop:margin} nor Theorem~\ref{thm:gap} constructs a full rank family when both strong
+foliations are transversely rough. The unrestricted question of Pugh and Shub remains outside these results.
+
+\section{The one-step case}\label{sec:onestep}
+
+From here on the bounds are assumed for $f$ itself, with a separate bound for each factor of the first rate
+condition. We study the span of the unstable planes at different points of a stable plaque, projected onto one
+smooth transversal, and give a perturbation argument for full rank under two strict rate bounds. A parameter
+path moves each sample within the stable plaque to suppress rapid backward motion. We compare an initial fast
+vector with the entire terminal unstable plane. A local divergence argument gives the Kolmogorov property even
+when center bunching fails. Only comparisons between two bad parameters are needed, so neither uniqueness of
+these paths nor dynamical coherence is required. The argument concerns the full conservative space in a
+restricted rate region.
+
+\subsection{Setting and statement}
+
+Let $M$ be closed and connected with a smooth probability volume. Consider a conservative partially hyperbolic
+diffeomorphism $f$ with nonzero invariant bundles $E^s,E^c,E^u$. Use a continuous metric making these bundles
+orthogonal. Suppose that in this metric
+\begin{gather*}
+\|Df_s\|\le\sigma<1,\qquad \|Df_c^{-1}\|\le A,\qquad \|Df_c\|\le C,\\
+1<b\le m(Df_u)\le\|Df_u\|\le L,\qquad A,C\ge1,
+\end{gather*}
+where the bounds are uniform, $Df_i$ denotes the restriction to $E^i$ and $m$ denotes the conorm. Assume absolute
+domination, $b>C$ and $\sigma A<1$. Allow a nonzero fastest block $E^f\subset E^u$ in a dominated splitting
+$E^u=E^w\oplus E^f$, including $E^f=E^u$. Suppose $m(Df|_{E^f})\ge B$. We study the region
+\begin{equation}\label{eq:region}
+\sigma AL^2<1,\qquad AC<B .
+\end{equation}
+We may increase upper bounds and decrease lower bounds slightly. Thus all estimates also hold with slack in
+smooth approximations of the adapted metric, with arbitrarily small norm losses in projections. The region is
+open for the continued splitting. Use the metric orthogonal also on the indicated unstable blocks, or keep a
+uniform constant in estimates on individual fast vectors.
+
+\begin{theorem}\label{thm:onestep}
+In the region \eqref{eq:region}, for $r=2,3,\dots,\infty$, there is a relatively $C^2$-open and $C^r$-dense set of
+accessible Kolmogorov systems among conservative $C^r$ systems. Each has a neighborhood of conservative $C^2$
+systems with the same properties. Accessibility persists even in $C^1$. The reversed-time region has the same
+conclusions.
+\end{theorem}
+
+No base, invariant center foliation, compact center leaves or prescribed Lyapunov exponents are assumed. When
+$E^f=E^u$, \eqref{eq:region} implies center bunching. With a proper fast block, $AC$ may exceed $b$. Moving $E^w$
+into the center may also fail the bunching test. We use the whole unstable plane for saturation and just one fast
+vector for a finite comparison between parameters. In particular we never differentiate $E^f$. The stable rate
+hypothesis is strong.
+
+\subsection{A nonempty region outside the usual bunching condition}
+
+For a large integer $K$ take the companion matrix of
+\[
+X^4-K^{10}X^3+K^{18}X^2-K^{26}X+1 .
+\]
+It has a real eigenvalue asymptotic to $K^{10}$, a complex pair of modulus asymptotic to $K^8$, and a small
+eigenvalue asymptotic to $K^{-26}$. Indeed, rescaling by $K^{10}$ gives the nonzero simple limiting root $1$,
+rescaling by $K^8$ gives the nonzero roots of $y^2-y+1$, and the determinant gives the last one. Use an adapted
+metric on the spectral blocks. For the center take the time-$(9/2)\log K$ map of the area-preserving field
+\[
+(2\pi)^{-1}\bigl(\sin(2\pi x)\cos(2\pi y),\ -\cos(2\pi x)\sin(2\pi y)\bigr)
+\]
+on $\T^2$. The derivative of the field has norm at most one, by
+$|\cos(2\pi x)\cos(2\pi y)|+|\sin(2\pi x)\sin(2\pi y)|\le1$, and at the origin it is diagonal with entries
+$1,-1$. The product with the toral automorphism has
+\[
+A=C=K^{9/2},\qquad B\sim L\sim K^{10},\qquad b\sim K^8,\qquad \sigma\sim K^{-26}.
+\]
+Thus $\sigma AL^2\sim K^{-3/2}$ and $AC/B\sim K^{-1}$. At the fixed origin the center multiplier ratio $K^9$
+exceeds the weakest unstable modulus. If the slow unstable block is moved into the center, the new ratio is
+asymptotic to $K^{8+9/2}$, which exceeds even the fastest modulus. These strict spectral obstructions persist
+under small conservative perturbations, by hyperbolic continuation. The same argument for iterates shows that a
+change of metric cannot rescue these bunching tests. One may add neutral factors to obtain larger center
+dimension, though the argument by continuation of an isolated hyperbolic point given here uses the displayed
+six-dimensional example.
+
+Already $K=2$ works. Direct sign tests put real roots in $(1.49,1.50)\cdot10^{-8}$ and $(801,802)$. By the trace
+and the determinant, the remaining two roots have sum between $221$ and $224$ and product between $83100$ and
+$83900$. Hence they are nonreal, of modulus between $288$ and $290$. Thus
+\[
+\sigma AL^2<0.22,\qquad AC/B<0.64,
+\]
+while the two obstructing ratios $AC/b$ and $Ab/B$ exceed $1.76$ and $8.1$, respectively, at the fixed point.
+
+\section{A rank test on a transversal}\label{sec:rank}
+
+Use $s,c,u$ for the dimensions and $d=c+u$. By the first inequality of \eqref{eq:region}, the stable bundle of a
+$C^3$ system is $C^2$ in space, and that of a $C^2$ system is $C^1$. The estimates that justify this are given in
+Section~\ref{sec:estimates}. Use a smooth transversal $T$ and denote the projection along short stable plaques by
+$\pi_f$. Consider
+\begin{equation}\label{eq:rank2}
+\spn\{D\pi_f(y)E^u_f(y):\ \pi_f(y)=x,\ y\text{ in the box}\}=T_xT .
+\end{equation}
+If this holds at each $x$ of a compact transversal disk inside a box, with witnesses interior to the box, then it
+persists there in the $C^2$ topology, by finiteness of the witnesses and compactness. One can use smaller subboxes
+in making this assertion.
+
+\begin{lemma}\label{lem:access}
+If finitely many such full rank boxes cover $M$ by the interiors of their good plaque regions, then $f$ is
+$C^1$-stably accessible.
+\end{lemma}
+
+\begin{proof}
+Fix $x$. Choose $d$ vectors from \eqref{eq:rank2} that form a projected basis. For each corresponding point $y_i$
+choose a local smooth transversal through it, for example a parallel copy of $T$. For a point $w$ of $T$ near
+$x$, follow its stable plaque to this copy, then follow an unstable plaque for a small signed parameter $t_i$ in
+the chosen direction, and project stably to $T$. Use local graph coordinates for the unstable plaque and a fixed
+coordinate direction realizing the vector at $y_i$. This operation fixes $w$ at $t_i=0$ and has the expansion
+$w+t_iv_i(w)+o(|t_i|)$, uniformly, with $v_i$ continuous. It uses only leafwise differentiability of unstable
+plaques.
+
+The composition of these operations has derivative at zero with columns $v_i(x)$, hence nonzero local degree on a
+small parameter ball. By continuity, its image covers a fixed neighborhood of $x$ for starting points near $x$ and
+for all $C^1$-nearby systems. Indeed the operations use only transverse intersections and local plaque graphs,
+which persist continuously, regardless of transverse differentiability of the nearby foliations. Stable
+saturation gives neighborhoods in $M$. Compactness and connectedness finish the proof.
+\end{proof}
+
+\section{Estimates for a local perturbation}\label{sec:estimates}
+
+We give details because differentiating $E^u$ in arbitrary parameters would be unjustified. The three lemmas
+below are the one-step forms of Lemmas~\ref{lem:proj} and~\ref{lem:move}.
+
+Work initially at a smooth conservative $f$, in a sufficiently small smooth volume chart with stable axes first.
+The family will have the form $f_\theta=g_\theta f$ with $g_0=\mathrm{id}$. Fix a small spatial scale $\rho>0$.
+For a unit parameter velocity write $W=(\partial_\theta g_\theta)\circ g_\theta^{-1}$. Assume
+\begin{equation}\label{eq:W2}
+\|W\|_\infty\le K_0\rho,\qquad \|DW\|_\infty\le K_0,\qquad \|D^2W\|_\infty\le K_0/\rho .
+\end{equation}
+The fields vanish outside the perturbation balls. The constants below may depend on $K_0$, the initial map and
+the charts, but not on $\rho$ or on the number $n$ of avoided iterates. After choosing the support radii we may
+shrink the parameter space so that $f_\theta$ stays in a fixed small $C^3$ neighborhood. We use $K$ for varying
+uniform constants and $0<q<1$ for a common enlarged geometric rate.
+
+\begin{lemma}[Forward estimates]\label{lem:forward}
+In a box of size $O(\rho)$ with a uniformly transverse fixed section, $\pi_\theta$ has uniformly bounded first and
+second spatial derivatives. If each point of the straight stable segment from $y$ to the section, on which the stable
+coordinate of the chart moves along a line, misses the closed supports at times $1,\dots,n$, then
+\begin{equation}\label{eq:forward}
+|\partial_\theta\pi_\theta(y)|\le K\rho q^n,\qquad \|\partial_\theta D\pi_\theta(y)\|\le Kq^n .
+\end{equation}
+Time zero is unrestricted. For $n=0$ no avoidance is required.
+\end{lemma}
+
+\begin{proof}
+\emph{Spatial bounds.} The invariant plane equation is $S(x)=Df_\theta(x)^{-1}S(f_\theta x)$ on the Grassmann
+bundle. The derivative of the inverse plane action at the stable section, in graph coordinates, has norm at most
+$\sigma A$ up to arbitrarily small slack. The highest derivatives of order $j$ in the section graph transform are
+multiplied by at most $(\sigma A+\epsilon)(L+\epsilon)^j$ for $j=0,1,2$. These numbers are strictly below one.
+The same bounds, with slack, hold on a small smooth plane neighborhood of the section. To recall the regularity
+argument, iterate starting from a nearby smooth plane field. The fields converge uniformly. Their first
+derivatives obey affine recurrences with contracting highest part and coefficients converging uniformly.
+Comparison with the fixed point of the limiting affine recurrence gives uniform convergence of the first
+derivatives. Repeat at second order, now with the lower derivatives converging. This proves the spatial
+assertions and continuous dependence, using only the first step in $C^2$. For joint parameter regularity one can
+use the base map $(\theta,x)\mapsto(\theta,f_\theta x)$ and the same plane action on the spatial planes. Rescaling
+the parameter metric makes the off-diagonal block arbitrarily small. On compact parameter subboxes this gives the
+indicated joint derivatives. We derive their scale bounds separately.
+
+\emph{The parameter derivative of the plane.} Differentiation in $\theta$ gives
+\[
+\partial_\theta S(x)=\cA(x)\,\partial_\theta S(f_\theta x)+R(x),\qquad \|\cA\|\le\sigma A+\epsilon .
+\]
+The coefficient $\cA$ has uniformly bounded first spatial derivative. The source $R$ involves the parameter
+derivative of $Df_\theta$ and $DS(f_\theta x)W(f_\theta x)$. Hence $\|R\|\le K$ and $\|DR\|\le K/\rho$, by
+\eqref{eq:W2} and the spatial bounds. Both vanish when $f_\theta x$ misses the supports. The simultaneous
+recurrence for $\partial_\theta S$ and $\rho D\partial_\theta S$ has diagonal multipliers at most
+$\sigma A+\epsilon$ and $(\sigma A+\epsilon)(L+\epsilon)$, with a bounded off-diagonal term from $D\cA$. A
+weighted sum, or geometric summation, gives
+\[
+|\partial_\theta S(x)|+\rho\,|D\partial_\theta S(x)|\le Kq^n
+\]
+under the stated avoidance. Local smooth trivializations or covariant derivatives introduce only bounded lower
+order terms.
+
+\emph{The projection.} In coordinates $(w,z)$ in which the stable planes are graphs of $S_0(w,z)$, follow the
+straight coordinate path in $w$ to the transversal $w=0$, solving $\dot z=S_0(w,z)\dot w$. This is a stable
+segment, by the stable foliation and uniqueness for the $C^1$ plane field along the prescribed path. The spatial
+derivatives of its endpoint through order two are bounded by the ordinary variational equations. The parameter
+derivative has a source $O(\rho q^n)$ on a unit time interval, since $|\dot w|=O(\rho)$. Differentiating also in
+the starting point introduces $O(q^n)$ from $\partial_\theta S_0$ and $O(\rho q^n/\rho)$ from its spatial
+derivative. The remaining terms have bounded coefficients. Gronwall's inequality gives \eqref{eq:forward}.
+\end{proof}
+
+\begin{lemma}[Moving a sample]\label{lem:moving}
+Let $\theta(l)$ be a straight parameter path of unit speed in a small convex parameter cube. Given a point $y$ of
+a stable plaque over a fixed $x\in T$ initially, in a box of size $O(\rho)$ as in Lemma~\ref{lem:forward}, it can
+be moved by a $C^1$ path $y(l)$ over the same $x$, with
+\[
+|\dot y|\le K\rho,\qquad |\dot y_{-k}|\le K\rho A_1^k,\qquad y_{-k}(l)=f_{\theta(l)}^{-k}(y(l)),\quad k\ge1,
+\]
+where $A_1>A$ can be chosen so that $A_1C/B<1$ with slack. The path can be run throughout the cube along that line
+if the initial point has a fixed margin proportional to $\rho$ and the cube is small enough.
+\end{lemma}
+
+\begin{proof}
+At a current pair $(\theta,y)$ let $P_s$ denote the invariant projection onto $E^s_\theta$ along
+$E^{\cu}_\theta=E^c_\theta\oplus E^u_\theta$. Prescribe
+\begin{equation}\label{eq:series}
+P_s\dot y=\sum_{j\ge0}Df_\theta^j(y_{-j})\,P_s(y_{-j})\,W(y_{-j}) .
+\end{equation}
+The series is continuous and has norm $O(\rho)$, by contraction. Prescribe the $E^{\cu}$ component by
+$D\pi_\theta(y)\dot y=-\partial_l\pi_\theta(y)$. This is possible with a uniform bound, by transversality and
+\eqref{eq:forward} at $n=0$. Here $\partial_l$ differentiates only the parameter. The resulting differential
+equation is continuous, so Peano's existence theorem and the speed bound give a path. The chain rule keeps
+$\pi_\theta(y)=x$. No uniqueness is used.
+
+Differentiating $y_{-j}=f_\theta y_{-j-1}$ gives $\dot y_{-j}=Df_\theta\,\dot y_{-j-1}+W(y_{-j})$. The series
+\eqref{eq:series} therefore gives the same bounded stable component at every negative time, by cancellation of
+the first summand. On $E^{\cu}$ the inverse norm is bounded by $A$, with arbitrarily small slack. Iteration and
+summation of the forcing prove the claim.
+\end{proof}
+
+As in Lemma~\ref{lem:move}, the letter $D$ without an argument in the next lemma is the length of the path, and
+$D\,S_*w$ is the number $D$ times the vector $S_*w$.
+
+\begin{lemma}[Two-endpoint comparison]\label{lem:two}
+Along a path from Lemma~\ref{lem:moving} of length $D\le\rho$ in parameter space, assume that $y_{-1},\dots,y_{-n}$ miss
+the closed supports along the path. Suppose $DW(y(l))=S_*$ is constant in the fixed spatial chart of the sample.
+Write $y^0,y^1$ for the endpoints of the path and $f_0,f_1$ for the corresponding maps. For every bounded fast
+vector $w\in E^f_0(y^0)$ there exists $w'\in E^u_1(y^1)$ such that in this chart
+\begin{equation}\label{eq:two}
+w'=w+D\,S_*w+O\bigl(D(\rho+q^n)|w|\bigr).
+\end{equation}
+The terminal vector is only asserted to belong to the full unstable plane.
+\end{lemma}
+
+\begin{proof}
+Set $w_{-j}=Df_0^{-j}w$, so $|w_{-j}|\le KB^{-j}|w|$. Identify tangent spaces along each curve $y_{-j}(l)$ using
+parallel frames of a smooth metric, except at $j=0$, where we use the fixed coordinate frame. Write a hat for a
+vector transferred from the initial to the terminal point. All such transfers have uniformly bounded norm, even
+on long curves. For
+\[
+r_j=\widehat w_{-j}-Df_1(y^1_{-j-1})\,\widehat w_{-j-1}
+\]
+we have
+\begin{align*}
+r_0&=-D\,S_*w+O(D\rho|w|),\\
+|r_j|&\le K\,D\,B^{-j}|w|\,\bigl(\rho A_1^{j+1}+\one_{j>n}\bigr),\qquad j\ge1 .
+\end{align*}
+Indeed, differentiate the one-step matrix in the chosen frames. The input and output velocities and the second
+spatial derivative of the map contribute at most $K\rho A_1^{j+1}$, by Lemma~\ref{lem:moving}. The explicit
+parameter derivative is postcomposition by $DW(y_{-j})$ acting on the current matrix, up to the bounded
+connection terms times $|W|$. For $j\ge1$ it vanishes on avoided steps, apart from velocity terms. Integrate over
+the path. At $j=0$ the matrix $M(l)$ in the fixed output frame satisfies $\dot M=S_*M+O(\rho)$, so the difference
+on $w_{-1}$ is $D\,S_*w+O\bigl((D^2+D\rho)|w|\bigr)$. Since $D\le\rho$, the error is $O(D\rho|w|)$. There is no dependence on a choice of derivatives of the fast bundle.
+
+Project the identity defining $r_j$ onto the terminal invariant $E^{\cs}_1$ along $E^u_1$ and telescope forward.
+The contribution from depth $j$ has norm at most $KC^j|r_j|$, and the final remainder at depth $k$ is bounded by
+$K(C/B)^k|w|$, which tends to zero as $k\to\infty$ since $C<B$. We may take the constants in the rates with slack throughout. Since $CA_1/B<1$, the sum of the
+terms with $j\ge1$ is $O\bigl(D(\rho+q^n)|w|\bigr)$. Therefore $w+D\,S_*w$ in the terminal chart has $E^{\cs}_1$
+projection of this size. Subtract that projection to obtain $w'$.
+\end{proof}
+
+\section{Local perturbation and exclusion of rank failure}\label{sec:local}
+
+Fix a smooth conservative map, a point $o$, and a volume chart with $o=0$, $E^s(o)$ horizontal and $T$ the
+vertical coordinate section. Split the vertical coordinates into $E^u(o)$ and $E^c(o)$ axes, in that order. At
+the reference point $D\pi$ is the vertical projection. Choose the first coordinate $e_1$ of $E^u(o)$ inside
+$E^f(o)$. Choose a local vector $e_\theta(y)\in E^f_\theta(y)$ with first coordinate one, by the graph over
+$E^f(o)$ with fixed complement and input $e_1$. On a short plaque over $x$ set
+\[
+v_\theta(y)=D\pi_\theta(y)e_\theta(y),\qquad V_\theta(x)=D\pi_\theta(x)E^u_\theta(x).
+\]
+Here $x$ is itself on the section. A unit covector $\xi$ annihilating $V_\theta(x)$ has norm at least $1/2$ on
+the fixed center coordinate space, when the chart and the perturbations are small. We use Euclidean coordinate
+norms here.
+
+\subsection{Number of samples}
+
+Fix $\gamma>0$ such that $E^u$ and $E^f$ are $\gamma$-H\"older for maps in a small $C^3$ neighborhood. Such a
+common exponent follows by iterating a smooth cone section. The uniform approximation error decays
+geometrically and the Lipschitz constants grow at most exponentially, by the chain rule and domination (iterate
+in fixed blocks if necessary). Interpolation suffices. Fix $J>(2d-1)/\gamma$.
+
+\subsection{Choice of supports}
+
+Take $J$ distinct points $y_i$ on the stable plaque of $o$ at distances of order $\rho$, and support balls of
+radius $\kappa\rho$ around them with disjoint closures. They can be taken so that, for any preassigned large $n$,
+\begin{enumerate}
+\item the straight stable segments from $y_i$ to $o$ avoid the supports under $f^k$, $1\le k\le n$;
+\item the points $f^{-k}y_i$ avoid the supports for $1\le k\le n$.
+\end{enumerate}
+Here $\kappa>0$ is fixed before $n$. To see this, use an adapted norm on the stable coordinates at $o$. Choose
+distinct points on a short radial interval with radii between $\rho$ and $(1+\delta_0)\rho$, where
+$(1+\delta_0)\sigma<1$ with slack. Choose $\kappa$ small compared with their scaled separation and with this gap.
+When $f^ko=o$, the positive return contracts the whole short plaque segment into the inner gap in these
+coordinates, for small $\rho$. The negative return of each sample lies outside the annulus, by the inverse
+estimate. For each of the other finitely many times take $\rho$ so small that the images stay away, by
+continuity. This argument permits arbitrarily small $\rho$ after $n$ is chosen. All avoidances persist, with
+margins, for small changes of the system, for $x$ near $o$ on $T$ and for samples sufficiently near the selected
+ones on their plaques. The margins for this last assertion can depend on $n$ and $\rho$.
+
+\subsection{The parameters}
+
+In each ball take divergence-free fields, linear on the inner half, whose derivatives there are the elementary
+shears
+\[
+D_j=e_{c,j}\otimes e_1^*,\qquad 1\le j\le c .
+\]
+These fields vanish at the center of the ball. In volume coordinates use the two-coordinate Hamiltonian
+$\pm(z_1-z_{1,i})^2/2$ in the first unstable coordinate $z_1$, centered at $z_{1,i}$, paired with the $j$th
+center coordinate and multiplied by a cutoff supported in the ball, with the sign chosen for the stated shear.
+All other velocity components vanish. The time-one map of their linear combination with coefficients
+$\theta_i\in\R^c$ defines $g_\theta$ independently in each disjoint ball. Scaling from a fixed ball proves
+\eqref{eq:W2} with $K_0$ independent of $n$ and $\rho$. At points in the inner quarter and for small parameters,
+the Eulerian derivative $DW$ for a parameter velocity $h=(h_1,\dots,h_J)$ is exactly $\sum_jh_{ij}D_j$ in ball
+$i$, since these shears commute there. The derivatives outside the balls vanish.
+
+\subsection{Comparison along one line}
+
+Take a fixed $x$ in a sufficiently small closed transversal disk, and any two parameters $\theta,\theta'$ in a
+sufficiently small cube. Start the $i$th sample over $x$ with the stable coordinates of $y_i$. Lift the line
+between the parameters as in Lemma~\ref{lem:moving}, independently for each sample. Shrink the disk and the cube
+so that the paths remain inside the inner quarters and the avoidance margins. Write $D=|\theta'-\theta|$ and take
+the unit line velocity $h=(\theta'-\theta)/D$ for distinct parameters. For the initial fast vector
+$w_i=e_\theta(y_i^0)$ there is a uniformly bounded terminal vector $w_i'\in E^u_{\theta'}(y_i^1)$ such that
+\begin{equation}\label{eq:line}
+\bigl|D\pi_{\theta'}(y_i^1)w_i'-D\pi_\theta(y_i^0)w_i-D\,(0,h_i)\bigr|\le D\,\epsilon_0 .
+\end{equation}
+Here $(0,h_i)$ is the vertical vector supported on the center axes. Indeed, the change of $D\pi_\theta$ along the
+lifted sample is $O(D(q^n+\rho))$ by Lemmas~\ref{lem:forward} and~\ref{lem:moving}. Lemma~\ref{lem:two} gives the
+comparison of vectors, and $S_*w_i$ is exactly the center shear, since the first unstable coordinate of $w_i$ is
+one. The projection differs arbitrarily little from the vertical one, by continuity. First take $n$ large, then
+$\rho$ small, and finally the disk and the cube small, the cube of diameter at most $\rho$. This permits any fixed $\epsilon_0>0$. The uniform
+constants in these estimates are independent of $n$ and $\rho$ once $J$ and $\kappa$ are fixed. The resulting
+parameter cube can be extremely small but has positive size.
+
+\subsection{The exceptional parameters}
+
+Over a slightly smaller closed disk of points $x$ and the unit sphere of covectors $\xi$, take a net at mesh
+$\delta$ of size $O(\delta^{-(2d-1)})$. Retain the covectors with center restriction of norm at least $1/3$. If
+rank fails for some parameter at some point of this smaller disk (using all samples in the inner quarters
+together with $V_\theta(x)$), then for a retained net pair $(x',\xi')$ we have
+\begin{equation}\label{eq:net}
+|\xi'D\pi_\theta(y)w|\le K'\delta^\gamma
+\end{equation}
+for all samples $y$ over $x'$ in the inner eighths and every $w\in E^u_\theta(y)$ of norm at most a fixed uniform
+bound, large enough to include both vectors in \eqref{eq:line}. Indeed, the plaques with fixed stable coordinates
+depend Lipschitz continuously on the transversal label, the tested planes and projections are uniformly H\"older,
+and a failure annihilates every allowed vector on the original plaque. Choose the disk and the cube initially
+small enough that all designated lifted samples stay in the inner sixteenths. The bound $K'$ may depend on the
+fixed construction but is independent of $\delta$.
+
+Fix one retained net pair. In parameter space take the $J$-plane with $h_i=\alpha_ie$, where $e$ is the unit
+vector dual to the normalized center restriction of $\xi'$. Consider any two parameters that satisfy
+\eqref{eq:net} and lie in a common affine slice parallel to this plane. Apply \eqref{eq:line} along the straight
+segment, using the lifted samples over $x'$. At both ends \eqref{eq:net} applies, even though the terminal samples
+need not have the initial stable coordinates. With $D$ the distance between the parameters we obtain
+\[
+D/3\le2\sqrt J\,K'\delta^\gamma+\sqrt J\,\epsilon_0D .
+\]
+Choose $\sqrt J\,\epsilon_0<1/6$. Then the exceptional set in every such slice has diameter $O(\delta^\gamma)$.
+By Fubini's theorem the parameter volume for this pair is $O(\delta^{\gamma J})$. For measurability one may
+impose \eqref{eq:net} over closed sample disks, or over a countable dense set in open sample disks. Equivalently,
+use fixed small closed stable-coordinate neighborhoods of the designated coordinates that contain all the lifted
+samples and lie in the inner eighths. Summing over the net gives volume
+$O(\delta^{\gamma J-(2d-1)})$, and letting $\delta$ decrease proves that the exceptional set is null. This
+argument uses no differentiability in all parameters of a choice of samples, and no coherent center-unstable
+foliation.
+
+\section{Why rank gives the Kolmogorov property without global bunching}\label{sec:kolm2}
+
+\begin{lemma}\label{lem:const}
+For a conservative $C^2$ partially hyperbolic map with $C^1$ stable projection in the boxes of
+Lemma~\ref{lem:access}, the full rank hypothesis of that lemma makes every bi-essentially saturated indicator
+constant almost everywhere.
+\end{lemma}
+
+\begin{proof}
+\emph{Conditional densities.} In a good box write such an indicator as $u=v\circ\pi$ almost everywhere, by
+essential stable saturation. Use stable coordinates $(w,x)$ with $\pi(w,x)=x$, so that the smooth ambient volume
+has a continuous positive density $J_0(w,x)$. On a small unstable plaque box inside it there are continuous
+fields $X$ spanning $E^u$ such that
+\[
+\int u\,X\psi\,d\mathrm{vol}=0
+\]
+for every $C^1$ test function $\psi$ compactly supported there. Indeed, smooth invariant volume is a Gibbs
+$u$-state, by absolute continuity. In unstable graph coordinates $(a,t)$, with $a$ a transverse label, write the
+disintegration as $d\nu(a)\,\omega(a,t)\,dt$. One can take $\omega$ continuous and positive on smaller boxes. To
+recall why: relative to leaf volume, the ratio of the plaque densities at $y$ and $y_0$ is
+\[
+\prod_{k\ge1}\frac{J^uf(f^{-k}y_0)}{J^uf(f^{-k}y)},\qquad J^uf=\bigl|\det Df|_{E^u}\bigr|,
+\]
+by the Gibbs density formula \cite[Proposition~2.1]{AnV}. The product converges locally uniformly, by contraction
+and H\"older continuity of the logarithm of the Jacobian. Choose $y_0$ continuously, absorb the plaque constant in
+the transverse measure, and include the continuous Jacobian of the leaf coordinates.
+
+The formula in \cite{AnV} is stated for limits of Ces\`aro averages of normalized leaf disks. This suffices here.
+Normalize the displayed continuous density on fixed graph plaques. Take a continuous test function, compactly
+supported inside the box, with zero mean on each such plaque for that density. Every one of those disk limits
+integrates it to zero, so the Ces\`aro integrals from each disk tend to zero. The same holds for $L^1$ densities
+on disks, by approximation by linear combinations of subdisk indicators (use local differentiation or a disjoint
+fine ball covering), and then for smooth volume, by disintegration in finitely many initial boxes, absolute
+continuity and dominated convergence. By invariance the integral against volume itself is zero. Testing products
+of transverse cutoffs and plaque tests, with their weighted means removed by a fixed interior bump, identifies
+the normalized conditionals almost everywhere. The conditionals of volume on the open box are probability
+measures on the open plaques, so the constants of proportionality are positive. The fields $\omega^{-1}\partial_{t_i}$ then have the stated
+property, by essential unstable saturation and one-dimensional integration. The identity is local and needs no
+transverse differentiability of these fields.
+
+\emph{The divergence equation.} Fix a rank witness $y=(w_0,x_0)$ and apply this identity to
+$\psi=\chi(w)\varphi(x)$, supported in the plaque box, where $\chi$ is a smooth nonnegative bump near $w_0$. We get,
+in the sense of distributions,
+\[
+\dv_x(vV)=vb_1,\qquad V(x)=\int\chi J_0\,D\pi X\,dw,\qquad b_1(x)=\int J_0\,X(\chi)\,dw .
+\]
+Both coefficients are continuous. Using unit-integral bumps and linear combinations of the available fields gives
+vectors arbitrarily near positive multiples of the projected witnesses at $x_0$. Thus finitely many such $V$ form
+a continuous frame near $x_0$. We only require boundedness of $b_1$ for the fixed bumps.
+
+\emph{Local constancy.} For completeness: if both values of $v$ have positive measure in a smaller ball, slide
+balls of radius $r\to0$ between density points of the two values until their means are $1/2$. Take a subsequence
+with centers converging to $x_*$. Rescale on the doubled balls to functions $v_r$ on $B_2$. Freezing a basis at
+$x_*$ and multiplying by its constant inverse gives
+\[
+\nabla v_r=\dv E_r+e_r,\qquad \|E_r\|_\infty=o(1),\qquad \|e_r\|_\infty=O(r).
+\]
+Before inversion the rows of the matrix are $v_r$ times the differences of the frozen and the rescaled fields.
+The weak limit must be constant, hence $1/2$. For a cutoff $\eta$ equal to one on $B_1$ and compactly supported
+in $B_2$, the gradient of $\eta(v_r-1/2)$ tends strongly to zero in $H^{-1}$ on a larger flat torus: the term
+with the derivative of the cutoff tends weakly to zero in $L^2$, hence strongly in $H^{-1}$ by compactness, and
+the other terms tend to zero by the displayed equation. Fourier series and the vanishing limiting mean give
+strong $L^2$ convergence to zero, which contradicts $|v_r-1/2|=1/2$ on $B_1$. Local constancy on the sections
+gives local constancy in $M$, by stable saturation. Connectedness finishes the proof.
+\end{proof}
+
+The Pinsker saturation argument of Brin and Pesin, as used in \cite[Section~5]{BW}, now gives the Kolmogorov
+property. Only the saturation of Pinsker sets is used here, not the center-bunched ergodicity theorem.
+
+\section{Proof of Theorem~\ref{thm:onestep}, and block bounds}\label{sec:completion}
+
+\subsection{Successive perturbations}
+
+For each original $o$, the construction of Section~\ref{sec:local} works on a fixed closed transversal disk and
+the associated short stable box, and it works also for every smooth starting map sufficiently near in $C^3$.
+Indeed all uniform derivative bounds, strict inequalities, chart choices, finite-time avoidances and inner
+margins used above persist, allowing a smaller disk and cube. Take interiors of slightly reduced good boxes so
+that they cover a fixed neighborhood of $o$ for all those maps. This is possible since the plaque projection
+varies continuously. By compactness choose a finite cover before perturbing, and a common starting neighborhood.
+Perform the constructions successively, always keeping the starting map in this neighborhood. At each step full
+rank on the earlier compact disks is an open condition, and the chosen smooth perturbations can be made
+arbitrarily small in any prescribed finite set of $C^r$ seminorms. Full rank on a compact disk is witnessed by
+finitely many local choices, because each independent selection persists near its transversal label. The final
+map satisfies the hypothesis of Lemma~\ref{lem:access}.
+
+\subsection{Smoothing and conclusion}
+
+Smooth conservative maps are $C^r$ dense for finite integers $r\ge2$, by Zehnder's regularization theorem
+\cite{Z}; see also the introduction of \cite{Av}. Thus the argument gives density even when the original system
+is only $C^2$. At each resulting smooth map the rank witnesses persist on a $C^2$ neighborhood, by continuous
+$C^1$ dependence of the stable projection with respect to the $C^2$ topology on maps and continuous dependence of
+the unstable planes. Lemma~\ref{lem:const} applies throughout that neighborhood, and Lemma~\ref{lem:access} gives
+$C^1$-stable accessibility there. Taking the union proves Theorem~\ref{thm:onestep}.
+
+\subsection{Block bounds}
+
+\begin{proposition}[Block bounds]\label{prop:block}
+The conclusion also holds if a fixed positive iterate satisfies all the displayed rate and domination assumptions
+for the given invariant splitting of $f$.
+\end{proposition}
+
+\begin{proof}
+Let the block length be $k$. Perturb $f$ itself by the very same postcomposition. The stable and unstable bundles
+and plaques agree with those of the iterate.
+
+For Lemma~\ref{lem:forward} use the $k$-step graph transform. The parameter velocity of the iterate is a sum of
+$k$ transported one-step velocities, and it satisfies \eqref{eq:W2} with constants depending on the fixed $k$, by
+the chain rule. Write $F_\theta=f_\theta^k$ and $W^{(k)}=\partial_\theta F_\theta\circ F_\theta^{-1}$. If the first $k$
+forward images of $x$ avoid the closed supports of the one-step velocity, the same holds at this parameter on an
+open neighborhood of $x$. Each summand in
+$\partial_\theta F_\theta(y)=\sum_{i=1}^k D(f_\theta^{k-i})_{f_\theta^i y}\,W(f_\theta^i y)$ vanishes there. Thus
+$W^{(k)}\circ F_\theta$ and both its first and second spatial derivatives vanish at $x$. In particular the source
+$R$ and its spatial derivative $DR$ in Lemma~\ref{lem:forward} both vanish on such a block. Hence an avoidance interval of length $n$ gives $\lfloor n/k\rfloor$ good
+blocks, which is still a geometric estimate.
+
+In Lemma~\ref{lem:moving} use the same one-step series, with bounds $K_1\sigma^{j/k}$ on stable products and
+$K_1A^{j/k}$ on inverse center-unstable products. The velocity is bounded by $K_2\rho A_1^{j/k}$ with $A_1>A$
+close enough. In Lemma~\ref{lem:two} keep the one-step residuals, with bounds $K_1B^{-j/k}$ and $K_1C^{j/k}$ on
+the relevant products. The series still converges, since $(A_1C/B)^{1/k}<1$.
+
+In the argument for the supports, at a periodic return of period dividing $k'$ the restriction of $Df^{k'}$ to
+the stable space has spectral radius strictly below one. Choose a norm at the periodic center of the chart that
+makes its least-period return a contraction; then all positive returns contract. This supplies the same annular
+gap. The rest of the proof is unchanged.
+\end{proof}
+
+\subsection{The roles of the two rate conditions}
+
+The two uses of rate separation have different jobs. The first gives two derivatives of the stable projection at
+smooth maps, so that a moving sample changes its derivative by $O(\rho)$. The second permits summation of the
+projected errors from the initial fast vector along the corrected path. Without the correction, the relevant
+backward rate could be the very large inverse stable expansion. In the support construction the perturbation is
+a postcomposition. For that reason the zero-time derivative can affect the unstable plane and still be absent
+from the forward source for the stable plane. Extending the proof to a weaker region requires substitutes for
+these estimates. The comparison requires $AC<B$ for at least one fast block. It does not require $AC<b$ for the
+whole unstable bundle. The stable projection estimates remain a serious obstacle when both strong foliations are
+transversely rough.
+
+\section{Open problems}\label{sec:open}
+
+The results above hold in the rate regions \eqref{eq:rates} and \eqref{eq:region}. The following questions are
+left open.
+
+\begin{enumerate}
+\item \emph{Rough stable foliations.} Let $f$ be a conservative partially hyperbolic diffeomorphism for which no
+iterate satisfies the first condition of \eqref{eq:rates}, so that both strong foliations may be transversely
+rough. Is there a finite-dimensional conservative family through $f$ in which the rank test holds outside a
+small set of parameters? The unrestricted question of Pugh and Shub belongs here. The proof stops at
+Lemma~\ref{lem:proj}, because the first condition of \eqref{eq:rates} is what bounds two spatial derivatives of
+the stable projection and its parameter derivative. Without these bounds the change of $D\pi$ along a moved
+sample is not $O(\rho)$, and neither Section~\ref{sec:family} nor Section~\ref{sec:quant} constructs a full rank
+family.
+
+\item \emph{The condition $AC<B$.} Does Theorem~\ref{thm:main} hold when no fast block satisfies $AC<B$? The
+condition is needed for one fast block only, and $AC<b$ is not required. The proof stops in the summation step
+of Lemma~\ref{lem:move}, because the defect at depth $j$, projected onto the terminal $E^{\cs}$, has size of
+order $(A_1C/B)^{j/k}$, and the sum over $j$ converges only if $A_1C<B$. A weaker region requires a substitute
+for this estimate.
+
+\item \emph{A bound that is uniform in the family.} Theorem~\ref{thm:main} gives, for each $h$, a family whose
+exceptional set has upper box dimension at most $P-h$. The family depends on $h$: the number $J$ of samples must
+exceed $h+(2d-1)/\gamma$, so $P$ grows with $h$, and the cube $Q$ may shrink. Does a bound of this kind hold for
+an arbitrary finite-dimensional conservative family through $f$, or for one family and all $h$ at once? The
+proof stops at \eqref{eq:compare}, because that estimate is proved only for the shear parameters attached to the
+chosen samples.
+
+\item \emph{Decay of correlations.} Theorem~\ref{thm:gap} gives geometric convergence for the powers of the
+average $P$ of the plaque projections. Does this lead to a rate of decay of correlations for the diffeomorphism?
+The proof stops at \eqref{eq:D}, because that inequality controls only the operator $P$, and nothing proved here
+relates $P$ to the action of the diffeomorphism on $L^2(m)$.
+\end{enumerate}
+
+\section*{Code and data availability}
+{\raggedright No computer code is used in the proofs. The source files and the compiled paper are at
+\texttt{https://github.com/yspennstate/\allowbreak exceptional-parameters-for-\allowbreak accessibility-under-a-\allowbreak pointwise-rate-condition}.\par}
+
+\section*{Acknowledgments}
+The authors thank the contributors to the Math Brain project for the software and the archive of earlier
+arguments. The research programme uses Math Brain~\cite{MathBrainRepo,MathBrainPaper} and the Brain
+Framework~\cite{BrainFramework} to record calculations, objections and revisions.
+
+\section*{Funding}
+The research of Y.~Shmalo presented in this paper was supported by the European Research Council (ERC) under the
+European Union's Horizon Europe research and innovation program (grant agreement No.~101041711). It was also
+supported by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of
+Deep Learning, by Heights Labs, by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19 and
+ISF Grant 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part
+by Google Cloud through its education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+Yitzchak Shmalo holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus
+Capital. These entities are included in the funding declaration above. Joshua Paik declares no competing
+interests.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+This work is part of a research programme on the use of AI in mathematics directed by Y.~Shmalo. Results known
+before this work are cited where they are used. The setting is the stable ergodicity programme of Pugh and Shub,
+in the form given by Burns and Wilkinson~\cite{BW}, and the passage from saturation to the Kolmogorov property
+uses the Pinsker saturation result of Brin and Pesin as invoked there. Stability of accessibility for
+two-dimensional center is due to Avila and Viana~\cite{AvV}. The class with bidimensional center leaves to which
+Theorem~\ref{thm:main} is compared is due to Horita and Sambarino~\cite{HS}, and related parameter methods are
+due to Leguil and Zhang~\cite{LZ}. The density formula on unstable plaques is used in the form given by Andersson and
+V\'asquez~\cite{AnV}. Conservative smoothing is due to Zehnder~\cite{Z}; see also Avila~\cite{Av}. The paper
+proves Theorems~\ref{thm:main}, \ref{thm:gap} and~\ref{thm:onestep} and Propositions~\ref{prop:margin}
+and~\ref{prop:block} in the stated rate regions. The programme has used OpenAI Codex and Anthropic Claude for
+proof development, computation and critical reading. OpenAI Codex compared earlier versions and drafted the
+mathematical text, including the quantitative rank estimate and its application to local averaging. An
+independent Codex review checked the proofs. Claude (Anthropic, Fable) rewrote the exposition. The arguments have
+not been formally verified, no proof assistant was used, and the paper has not been refereed. The authors
+directed the research, authorized the release of this paper and take responsibility for its content.
+
+\begin{thebibliography}{MB2}
+\bibitem[AnV]{AnV} M.~Andersson and C.~H. V\'asquez, \emph{Statistical stability of mostly expanding
+diffeomorphisms}, Ann. Inst. H. Poincar\'e Anal. Non Lin\'eaire 37 (2020), 1245--1270.
+\bibitem[Av]{Av} A.~Avila, \emph{On the regularization of conservative maps}, Acta Math. 205 (2010), 5--18.
+\bibitem[AvV]{AvV} A.~Avila and M.~Viana, \emph{Stable accessibility with 2-dimensional center}, Ast\'erisque 416
+(2020), 301--320.
+\bibitem[BW]{BW} K.~Burns and A.~Wilkinson, \emph{On the ergodicity of partially hyperbolic systems}, Ann. of
+Math. 171 (2010), 451--489. Preprint arXiv:math/0510234.
+\bibitem[HS]{HS} V.~Horita and M.~Sambarino, \emph{Stable ergodicity and accessibility for certain partially
+hyperbolic diffeomorphisms with bidimensional center leaves}, Comment. Math. Helv. 92 (2017), 467--512.
+\bibitem[LZ]{LZ} M.~Leguil and Z.~Zhang, \emph{$C^r$-prevalence of stable ergodicity for a class of partially
+hyperbolic systems}, J. Eur. Math. Soc. 24 (2022), 3379--3438.
+\bibitem[Z]{Z} E.~Zehnder, \emph{Note on smoothing symplectic and volume preserving diffeomorphisms}, Lecture
+Notes in Math. 597 (1977), 828--854.
+\bibitem[MB1]{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026.
+\url{https://github.com/yspennstate/math-brain-public}
+\bibitem[MB2]{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical
+research}, October 2026.
+\url{https://github.com/yspennstate/math-brain-public/tree/main/papers/math-brain-2026-10-24}
+\bibitem[BF]{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026.
+\url{https://github.com/yspennstate/brain-framework-public}
+\end{thebibliography}
+
+\end{document}
